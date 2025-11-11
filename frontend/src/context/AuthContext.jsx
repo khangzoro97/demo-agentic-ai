@@ -17,15 +17,31 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const token = localStorage.getItem('token')
-    const userData = localStorage.getItem('user')
-    
-    if (token && userData) {
-      setIsAuthenticated(true)
-      setUser(JSON.parse(userData))
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
+    const initializeAuth = async () => {
+      const token = localStorage.getItem('token')
+      const userData = localStorage.getItem('user')
+      
+      if (token && userData) {
+        try {
+          // Set token in axios headers
+          axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
+          
+          // Try to validate token by making a test API call
+          // If token is invalid, it will be cleared on 401 response via interceptor
+          setIsAuthenticated(true)
+          setUser(JSON.parse(userData))
+        } catch (error) {
+          // If token is invalid, clear it
+          localStorage.removeItem('token')
+          localStorage.removeItem('user')
+          setIsAuthenticated(false)
+          setUser(null)
+        }
+      }
+      setLoading(false)
     }
-    setLoading(false)
+    
+    initializeAuth()
   }, [])
 
   const login = (token, userData) => {

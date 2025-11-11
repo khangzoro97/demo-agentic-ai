@@ -1,0 +1,176 @@
+{
+  "requirement_id": "REQ-004",
+  "title": "Task Categories - Phân loại nhiệm vụ",
+  "type": "functional",
+  "priority": "medium",
+  "user_stories": ["US-007", "US-008", "US-009", "US-010"],
+  "description": "Người dùng có thể tạo, quản lý và phân loại nhiệm vụ theo các danh mục (categories) để dễ dàng tổ chức và tìm kiếm.",
+  "api_specifications": {
+    "create_category": {
+      "endpoint": "/api/categories",
+      "method": "POST",
+      "authentication": "Bearer JWT token required",
+      "request": {
+        "name": "string (required, min 1 char, max 50 chars)",
+        "color": "string (optional, hex color code, e.g. #FF5733)",
+        "description": "string (optional, max 200 chars)"
+      },
+      "response_success": {
+        "status": 201,
+        "body": {
+          "id": "number",
+          "name": "string",
+          "color": "string",
+          "description": "string",
+          "userId": "number",
+          "createdAt": "timestamp",
+          "updatedAt": "timestamp"
+        }
+      },
+      "response_error": {
+        "status": 400,
+        "body": {
+          "error": "Category name already exists"
+        }
+      }
+    },
+    "get_all_categories": {
+      "endpoint": "/api/categories",
+      "method": "GET",
+      "authentication": "Bearer JWT token required",
+      "response_success": {
+        "status": 200,
+        "body": {
+          "categories": [
+            {
+              "id": "number",
+              "name": "string",
+              "color": "string",
+              "description": "string",
+              "userId": "number",
+              "taskCount": "number",
+              "createdAt": "timestamp",
+              "updatedAt": "timestamp"
+            }
+          ]
+        }
+      }
+    },
+    "update_category": {
+      "endpoint": "/api/categories/{id}",
+      "method": "PUT",
+      "authentication": "Bearer JWT token required",
+      "request": {
+        "name": "string (optional, min 1 char, max 50 chars)",
+        "color": "string (optional, hex color code)",
+        "description": "string (optional, max 200 chars)"
+      },
+      "response_success": {
+        "status": 200,
+        "body": {
+          "id": "number",
+          "name": "string",
+          "color": "string",
+          "description": "string",
+          "userId": "number",
+          "createdAt": "timestamp",
+          "updatedAt": "timestamp"
+        }
+      },
+      "response_error": {
+        "status": 404,
+        "body": {
+          "error": "Category not found"
+        }
+      }
+    },
+    "delete_category": {
+      "endpoint": "/api/categories/{id}",
+      "method": "DELETE",
+      "authentication": "Bearer JWT token required",
+      "response_success": {
+        "status": 200,
+        "body": {
+          "message": "Category deleted successfully"
+        }
+      },
+      "response_error": {
+        "status": 404,
+        "body": {
+          "error": "Category not found"
+        }
+      },
+      "business_rule": "Cannot delete category if it has tasks assigned. Must reassign or delete tasks first."
+    },
+    "assign_category_to_task": {
+      "endpoint": "/api/tasks/{id}",
+      "method": "PUT",
+      "authentication": "Bearer JWT token required",
+      "request": {
+        "categoryId": "number (optional)"
+      },
+      "response_success": {
+        "status": 200,
+        "body": {
+          "id": "number",
+          "title": "string",
+          "categoryId": "number",
+          "category": {
+            "id": "number",
+            "name": "string",
+            "color": "string"
+          }
+        }
+      }
+    },
+    "get_tasks_by_category": {
+      "endpoint": "/api/tasks?categoryId={id}",
+      "method": "GET",
+      "authentication": "Bearer JWT token required",
+      "response_success": {
+        "status": 200,
+        "body": {
+          "tasks": [
+            {
+              "id": "number",
+              "title": "string",
+              "categoryId": "number",
+              "category": {
+                "id": "number",
+                "name": "string",
+                "color": "string"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "database_requirements": {
+    "table": "categories",
+    "fields": ["id", "name", "color", "description", "user_id", "created_at", "updated_at"],
+    "relationships": {
+      "user_id": "foreign key to users.id",
+      "tasks.category_id": "foreign key to categories.id (nullable)"
+    },
+    "constraints": [
+      "name must be unique per user",
+      "color default: #667eea"
+    ]
+  },
+  "business_rules": [
+    "Users can only access their own categories",
+    "Category name must be unique per user",
+    "Cannot delete category if it has tasks assigned",
+    "Tasks can optionally belong to one category",
+    "Tasks can be filtered by category"
+  ],
+  "ui_requirements": [
+    "Category management section in dashboard",
+    "Category color picker for visual identification",
+    "Category filter dropdown in task list",
+    "Category badge/indicator on each task",
+    "Create/Edit/Delete category modals"
+  ]
+}
+

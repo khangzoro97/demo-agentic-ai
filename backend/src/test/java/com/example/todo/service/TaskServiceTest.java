@@ -78,7 +78,7 @@ class TaskServiceTest {
         when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(testUser));
         when(taskRepository.findByUserId(1L)).thenReturn(Arrays.asList(testTask));
         
-        List<TaskResponse> tasks = taskService.getAllTasks("test@example.com");
+        List<TaskResponse> tasks = taskService.getAllTasks("test@example.com", null);
         
         assertNotNull(tasks);
         assertEquals(1, tasks.size());

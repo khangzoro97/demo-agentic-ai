@@ -10,8 +10,17 @@ COPY src ./src
 
 # Build the application
 RUN mvn clean package -DskipTests && \
-    echo "=== Checking JAR files in target ===" && \
-    ls -lh /app/target/*.jar || echo "No JAR files found"
+    echo "=== Checking target directory ===" && \
+    ls -la /app/target/ && \
+    echo "=== Looking for JAR files ===" && \
+    find /app/target -name "*.jar" -type f && \
+    JAR_COUNT=$(find /app/target -name "*.jar" -type f ! -name "*sources.jar" ! -name "*javadoc.jar" | wc -l) && \
+    if [ "$JAR_COUNT" -eq 0 ]; then \
+        echo "ERROR: No executable JAR file found!" && \
+        exit 1; \
+    else \
+        echo "Found $JAR_COUNT JAR file(s)"; \
+    fi
 
 # Runtime stage
 FROM eclipse-temurin:17-jre

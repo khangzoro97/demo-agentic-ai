@@ -1,0 +1,126 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_id": "TS-011",
+      "requirement_id": "REQ-004",
+      "description": "Create a new category",
+      "steps": [
+        "Login to the system",
+        "Navigate to categories section",
+        "Click 'Add Category' button",
+        "Enter category name, color, and description",
+        "Click 'Save' button"
+      ],
+      "expected_result": "New category appears in the category list"
+    },
+    {
+      "scenario_id": "TS-012",
+      "requirement_id": "REQ-004",
+      "description": "Create category with duplicate name",
+      "steps": [
+        "Login to the system",
+        "Navigate to categories section",
+        "Click 'Add Category' button",
+        "Enter category name that already exists",
+        "Click 'Save' button"
+      ],
+      "expected_result": "Error message displayed: 'Category name already exists'"
+    },
+    {
+      "scenario_id": "TS-013",
+      "requirement_id": "REQ-004",
+      "description": "Update an existing category",
+      "steps": [
+        "Login to the system",
+        "Navigate to categories section",
+        "Click 'Edit' on an existing category",
+        "Modify category name, color, or description",
+        "Click 'Save' button"
+      ],
+      "expected_result": "Category is updated with new information"
+    },
+    {
+      "scenario_id": "TS-014",
+      "requirement_id": "REQ-004",
+      "description": "Delete a category without tasks",
+      "steps": [
+        "Login to the system",
+        "Navigate to categories section",
+        "Click 'Delete' on a category with no tasks",
+        "Confirm deletion"
+      ],
+      "expected_result": "Category is removed from the category list"
+    },
+    {
+      "scenario_id": "TS-015",
+      "requirement_id": "REQ-004",
+      "description": "Delete a category with tasks assigned",
+      "steps": [
+        "Login to the system",
+        "Navigate to categories section",
+        "Click 'Delete' on a category that has tasks assigned",
+        "Confirm deletion"
+      ],
+      "expected_result": "Error message displayed: 'Cannot delete category with assigned tasks'"
+    },
+    {
+      "scenario_id": "TS-016",
+      "requirement_id": "REQ-004",
+      "description": "Assign category to a task",
+      "steps": [
+        "Login to the system",
+        "Navigate to tasks page",
+        "Click 'Edit' on an existing task",
+        "Select a category from dropdown",
+        "Click 'Save' button"
+      ],
+      "expected_result": "Task is assigned to the selected category, category badge appears on task"
+    },
+    {
+      "scenario_id": "TS-017",
+      "requirement_id": "REQ-004",
+      "description": "Filter tasks by category",
+      "steps": [
+        "Login to the system",
+        "Navigate to tasks page",
+        "Select a category from filter dropdown",
+        "View task list"
+      ],
+      "expected_result": "Only tasks belonging to selected category are displayed"
+    },
+    {
+      "scenario_id": "TS-018",
+      "requirement_id": "REQ-004",
+      "description": "Remove category from a task",
+      "steps": [
+        "Login to the system",
+        "Navigate to tasks page",
+        "Click 'Edit' on a task with category assigned",
+        "Clear category selection",
+        "Click 'Save' button"
+      ],
+      "expected_result": "Task category is removed, task appears without category badge"
+    },
+    {
+      "scenario_id": "TS-019",
+      "requirement_id": "REQ-004",
+      "description": "View all categories with task count",
+      "steps": [
+        "Login to the system",
+        "Navigate to categories section",
+        "View category list"
+      ],
+      "expected_result": "All categories are displayed with number of tasks in each category"
+    },
+    {
+      "scenario_id": "TS-020",
+      "requirement_id": "REQ-004",
+      "description": "Access categories without authentication",
+      "steps": [
+        "Navigate to /api/categories endpoint without logging in"
+      ],
+      "expected_result": "Request is rejected with 401 Unauthorized"
+    }
+  ]
+}
+
