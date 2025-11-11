@@ -1,0 +1,45 @@
+{
+  "requirement_id": "REQ-002",
+  "title": "User Registration",
+  "type": "functional",
+  "priority": "high",
+  "user_stories": ["US-002"],
+  "description": "Người dùng mới có thể đăng ký tài khoản bằng email và mật khẩu.",
+  "api_specifications": {
+    "endpoint": "/api/auth/register",
+    "method": "POST",
+    "request": {
+      "email": "string (required, email format, unique)",
+      "password": "string (required, min 8 chars)",
+      "name": "string (required, min 2 chars)"
+    },
+    "response_success": {
+      "status": 201,
+      "body": {
+        "message": "User registered successfully",
+        "user": {
+          "id": "number",
+          "email": "string",
+          "name": "string"
+        }
+      }
+    },
+    "response_error": {
+      "status": 400,
+      "body": {
+        "error": "Email already exists"
+      }
+    }
+  },
+  "database_requirements": {
+    "table": "users",
+    "fields": ["id", "email", "password_hash", "name", "created_at"]
+  },
+  "validation_requirements": [
+    "Email must be valid format",
+    "Email must be unique",
+    "Password minimum 8 characters",
+    "Name minimum 2 characters"
+  ]
+}
+

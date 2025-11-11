@@ -1,0 +1,112 @@
+{
+  "requirement_id": "REQ-003",
+  "title": "Task Management - CRUD Operations",
+  "type": "functional",
+  "priority": "high",
+  "user_stories": ["US-003", "US-004", "US-005", "US-006"],
+  "description": "Người dùng có thể tạo, xem, cập nhật và xóa các nhiệm vụ (tasks) của mình.",
+  "api_specifications": {
+    "create_task": {
+      "endpoint": "/api/tasks",
+      "method": "POST",
+      "authentication": "Bearer JWT token required",
+      "request": {
+        "title": "string (required, min 1 char, max 200 chars)",
+        "description": "string (optional, max 1000 chars)",
+        "completed": "boolean (default: false)"
+      },
+      "response_success": {
+        "status": 201,
+        "body": {
+          "id": "number",
+          "title": "string",
+          "description": "string",
+          "completed": "boolean",
+          "userId": "number",
+          "createdAt": "timestamp",
+          "updatedAt": "timestamp"
+        }
+      }
+    },
+    "get_all_tasks": {
+      "endpoint": "/api/tasks",
+      "method": "GET",
+      "authentication": "Bearer JWT token required",
+      "response_success": {
+        "status": 200,
+        "body": {
+          "tasks": [
+            {
+              "id": "number",
+              "title": "string",
+              "description": "string",
+              "completed": "boolean",
+              "userId": "number",
+              "createdAt": "timestamp",
+              "updatedAt": "timestamp"
+            }
+          ]
+        }
+      }
+    },
+    "update_task": {
+      "endpoint": "/api/tasks/{id}",
+      "method": "PUT",
+      "authentication": "Bearer JWT token required",
+      "request": {
+        "title": "string (optional, min 1 char, max 200 chars)",
+        "description": "string (optional, max 1000 chars)",
+        "completed": "boolean (optional)"
+      },
+      "response_success": {
+        "status": 200,
+        "body": {
+          "id": "number",
+          "title": "string",
+          "description": "string",
+          "completed": "boolean",
+          "userId": "number",
+          "createdAt": "timestamp",
+          "updatedAt": "timestamp"
+        }
+      },
+      "response_error": {
+        "status": 404,
+        "body": {
+          "error": "Task not found"
+        }
+      }
+    },
+    "delete_task": {
+      "endpoint": "/api/tasks/{id}",
+      "method": "DELETE",
+      "authentication": "Bearer JWT token required",
+      "response_success": {
+        "status": 200,
+        "body": {
+          "message": "Task deleted successfully"
+        }
+      },
+      "response_error": {
+        "status": 404,
+        "body": {
+          "error": "Task not found"
+        }
+      }
+    }
+  },
+  "database_requirements": {
+    "table": "tasks",
+    "fields": ["id", "title", "description", "completed", "user_id", "created_at", "updated_at"],
+    "relationships": {
+      "user_id": "foreign key to users.id"
+    }
+  },
+  "business_rules": [
+    "Users can only access their own tasks",
+    "Tasks are soft-deleted (optional) or hard-deleted",
+    "Task title is required",
+    "Task description is optional"
+  ]
+}
+

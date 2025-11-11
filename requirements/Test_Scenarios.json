@@ -1,0 +1,120 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_id": "TS-001",
+      "requirement_id": "REQ-001",
+      "description": "Successful login with valid credentials",
+      "steps": [
+        "Navigate to login page",
+        "Enter valid email and password",
+        "Click login button"
+      ],
+      "expected_result": "User redirected to dashboard, JWT token stored, session created"
+    },
+    {
+      "scenario_id": "TS-002",
+      "requirement_id": "REQ-001",
+      "description": "Failed login with invalid password",
+      "steps": [
+        "Navigate to login page",
+        "Enter valid email and invalid password",
+        "Click login button"
+      ],
+      "expected_result": "Error message displayed: 'Email hoặc mật khẩu không đúng'"
+    },
+    {
+      "scenario_id": "TS-003",
+      "requirement_id": "REQ-001",
+      "description": "Failed login with non-existent email",
+      "steps": [
+        "Navigate to login page",
+        "Enter non-existent email",
+        "Click login button"
+      ],
+      "expected_result": "Error message displayed: 'Email hoặc mật khẩu không đúng'"
+    },
+    {
+      "scenario_id": "TS-004",
+      "requirement_id": "REQ-002",
+      "description": "Successful user registration",
+      "steps": [
+        "Navigate to registration page",
+        "Enter valid email, password, and name",
+        "Click register button"
+      ],
+      "expected_result": "User account created, success message displayed, redirected to login"
+    },
+    {
+      "scenario_id": "TS-005",
+      "requirement_id": "REQ-002",
+      "description": "Failed registration with existing email",
+      "steps": [
+        "Navigate to registration page",
+        "Enter email that already exists",
+        "Enter password and name",
+        "Click register button"
+      ],
+      "expected_result": "Error message displayed: 'Email already exists'"
+    },
+    {
+      "scenario_id": "TS-006",
+      "requirement_id": "REQ-003",
+      "description": "Create a new task",
+      "steps": [
+        "Login to the system",
+        "Navigate to tasks page",
+        "Click 'Add Task' button",
+        "Enter task title and description",
+        "Click 'Save' button"
+      ],
+      "expected_result": "New task appears in the task list"
+    },
+    {
+      "scenario_id": "TS-007",
+      "requirement_id": "REQ-003",
+      "description": "Update an existing task",
+      "steps": [
+        "Login to the system",
+        "Navigate to tasks page",
+        "Click 'Edit' on an existing task",
+        "Modify task title or description",
+        "Click 'Save' button"
+      ],
+      "expected_result": "Task is updated with new information"
+    },
+    {
+      "scenario_id": "TS-008",
+      "requirement_id": "REQ-003",
+      "description": "Delete a task",
+      "steps": [
+        "Login to the system",
+        "Navigate to tasks page",
+        "Click 'Delete' on an existing task",
+        "Confirm deletion"
+      ],
+      "expected_result": "Task is removed from the task list"
+    },
+    {
+      "scenario_id": "TS-009",
+      "requirement_id": "REQ-003",
+      "description": "Mark task as completed",
+      "steps": [
+        "Login to the system",
+        "Navigate to tasks page",
+        "Click checkbox to mark task as completed"
+      ],
+      "expected_result": "Task is marked as completed, visual indicator shows completed state"
+    },
+    {
+      "scenario_id": "TS-010",
+      "requirement_id": "REQ-003",
+      "description": "Access tasks without authentication",
+      "steps": [
+        "Navigate to tasks page without logging in",
+        "Try to access /api/tasks endpoint"
+      ],
+      "expected_result": "Request is rejected with 401 Unauthorized, user redirected to login"
+    }
+  ]
+}
+
