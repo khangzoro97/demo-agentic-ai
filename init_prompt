@@ -1,0 +1,18 @@
+Hãy demo Agentic AI trong quy trình sản xuất phần mềm bằng cách tạo ra các file Markdown (.md) đại diện cho các Agent riêng biệt. Mỗi file sẽ mô tả vai trò của Agent đó, các nhiệm vụ chính, công cụ sử dụng, và cách nó tương tác với các Agent khác trong quy trình. Quy trình tổng thể bao gồm: thu thập yêu cầu (BA), phát triển (Dev), và kiểm thử (Tester). Sử dụng Agentic AI để mô phỏng sự hợp tác tự động giữa các Agent.
+
+Cấu trúc mỗi file Markdown như sau:
+- Tiêu đề: [Tên Agent] Agent
+- Phần 1: Mô tả vai trò (Role Description)
+- Phần 2: Nhiệm vụ chính (Key Tasks)
+- Phần 3: Công cụ và công nghệ sử dụng (Tools & Technologies)
+- Phần 4: Tương tác với các Agent khác (Interactions with Other Agents)
+- Phần 5: Ví dụ kịch bản Agentic (Agentic Scenario Example) - Mô tả cách Agent này xử lý một phần của bài toán cụ thể.
+
+Các Agent cần tạo:
+1. BA_Agent.md: Đại diện cho Business Analyst Agent. Vai trò: Thu thập và phân tích yêu cầu từ người dùng, tạo user stories và requirements document.
+2. Dev_Agent.md: Đại diện cho Fullstack Developer Agent. Vai trò: Phát triển ứng dụng, sử dụng Docker để tạo môi trường phát triển, backend với Java (Spring Boot), frontend với ReactJS. Bao gồm setup Docker Compose cho môi trường.
+3. Tester_Agent.md: Đại diện cho Tester Agent. Vai trò: Kiểm thử ứng dụng, bao gồm unit test, integration test, và end-to-end test sử dụng công cụ như JUnit cho backend, Jest cho frontend, và Selenium cho UI.
+
+Bài toán cụ thể: [Thêm bài toán của bạn ở đây, ví dụ: "Xây dựng một ứng dụng web quản lý nhiệm vụ (To-Do List) với tính năng thêm/xóa/sửa nhiệm vụ, đăng nhập người dùng."]. Mô phỏng Agentic AI bằng cách cho thấy các Agent trao đổi output (ví dụ: BA output requirements cho Dev, Dev output code cho Tester).
+
+Tạo các file này trong một thư mục demo-agentic-ai, và thêm một file README.md tóm tắt quy trình Agentic tổng thể, giải thích cách các Agent hợp tác tự động để giải quyết bài toán.
