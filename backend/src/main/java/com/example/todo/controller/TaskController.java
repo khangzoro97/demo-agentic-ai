@@ -32,9 +32,11 @@ public class TaskController {
     }
     
     @GetMapping
-    public ResponseEntity<Map<String, List<TaskResponse>>> getAllTasks(Authentication authentication) {
+    public ResponseEntity<Map<String, List<TaskResponse>>> getAllTasks(
+            @RequestParam(required = false) Long categoryId,
+            Authentication authentication) {
         String userEmail = authentication.getName();
-        List<TaskResponse> tasks = taskService.getAllTasks(userEmail);
+        List<TaskResponse> tasks = taskService.getAllTasks(userEmail, categoryId);
         Map<String, List<TaskResponse>> response = new HashMap<>();
         response.put("tasks", tasks);
         return ResponseEntity.ok(response);

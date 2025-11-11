@@ -2,8 +2,10 @@ package com.example.todo.service;
 
 import com.example.todo.dto.TaskRequest;
 import com.example.todo.dto.TaskResponse;
+import com.example.todo.entity.Category;
 import com.example.todo.entity.Task;
 import com.example.todo.entity.User;
+import com.example.todo.repository.CategoryRepository;
 import com.example.todo.repository.TaskRepository;
 import com.example.todo.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +24,9 @@ public class TaskService {
     @Autowired
     private UserRepository userRepository;
     
+    @Autowired
+    private CategoryRepository categoryRepository;
+    
     public TaskResponse createTask(String userEmail, TaskRequest request) {
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
@@ -32,16 +37,32 @@ public class TaskService {
         task.setCompleted(request.getCompleted() != null ? request.getCompleted() : false);
         task.setUser(user);
         
+        // Set category if provided
+        if (request.getCategoryId() != null) {
+            Category category = categoryRepository.findByIdAndUserId(request.getCategoryId(), user.getId())
+                    .orElseThrow(() -> new RuntimeException("Category not found"));
+            task.setCategory(category);
+        }
+        
         task = taskRepository.save(task);
         return new TaskResponse(task);
     }
     
-    public List<TaskResponse> getAllTasks(String userEmail) {
+    public List<TaskResponse> getAllTasks(String userEmail, Long categoryId) {
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
         
-        return taskRepository.findByUserId(user.getId())
-                .stream()
+        List<Task> tasks;
+        if (categoryId != null) {
+            // Verify category belongs to user
+            Category category = categoryRepository.findByIdAndUserId(categoryId, user.getId())
+                    .orElseThrow(() -> new RuntimeException("Category not found"));
+            tasks = taskRepository.findByUserIdAndCategoryId(user.getId(), categoryId);
+        } else {
+            tasks = taskRepository.findByUserId(user.getId());
+        }
+        
+        return tasks.stream()
                 .map(TaskResponse::new)
                 .collect(Collectors.toList());
     }
@@ -65,6 +86,16 @@ public class TaskService {
         }
         if (request.getCompleted() != null) {
             task.setCompleted(request.getCompleted());
+        }
+        
+        // Update category if provided
+        if (request.getCategoryId() != null) {
+            Category category = categoryRepository.findByIdAndUserId(request.getCategoryId(), user.getId())
+                    .orElseThrow(() -> new RuntimeException("Category not found"));
+            task.setCategory(category);
+        } else if (request.getCategoryId() == null && task.getCategory() != null) {
+            // Remove category if categoryId is explicitly set to null
+            task.setCategory(null);
         }
         
         task = taskRepository.save(task);

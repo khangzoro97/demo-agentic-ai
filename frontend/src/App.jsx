@@ -7,7 +7,18 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import './App.css'
 
 const PrivateRoute = ({ children }) => {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, loading } = useAuth()
+  
+  if (loading) {
+    return <div style={{ 
+      display: 'flex', 
+      justifyContent: 'center', 
+      alignItems: 'center', 
+      height: '100vh',
+      fontSize: '18px'
+    }}>Đang tải...</div>
+  }
+  
   return isAuthenticated ? children : <Navigate to="/login" />
 }
 
@@ -27,7 +38,12 @@ function App() {
                 </PrivateRoute>
               }
             />
-            <Route path="/" element={<Navigate to="/dashboard" />} />
+            <Route 
+              path="/" 
+              element={
+                <Navigate to="/dashboard" replace />
+              } 
+            />
           </Routes>
         </div>
       </Router>

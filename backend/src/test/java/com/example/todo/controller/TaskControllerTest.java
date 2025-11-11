@@ -83,7 +83,7 @@ class TaskControllerTest {
         
         List<TaskResponse> tasks = Arrays.asList(task1, task2);
         
-        when(taskService.getAllTasks(anyString())).thenReturn(tasks);
+        when(taskService.getAllTasks(anyString(), any())).thenReturn(tasks);
         
         mockMvc.perform(get("/api/tasks"))
                 .andExpect(status().isOk())

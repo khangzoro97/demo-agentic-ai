@@ -23,14 +23,21 @@ api.interceptors.request.use(
   }
 )
 
-// Handle 401 errors
+// Handle 401 errors - token expired or invalid
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
+      // Clear auth data
       localStorage.removeItem('token')
       localStorage.removeItem('user')
-      window.location.href = '/login'
+      delete api.defaults.headers.common['Authorization']
+      
+      // Only redirect if not already on login/register page
+      if (!window.location.pathname.includes('/login') && 
+          !window.location.pathname.includes('/register')) {
+        window.location.href = '/login'
+      }
     }
     return Promise.reject(error)
   }
@@ -42,10 +49,20 @@ export const authAPI = {
 }
 
 export const taskAPI = {
-  getAll: () => api.get('/tasks'),
+  getAll: (categoryId) => {
+    const params = categoryId ? { categoryId } : {}
+    return api.get('/tasks', { params })
+  },
   create: (task) => api.post('/tasks', task),
   update: (id, task) => api.put(`/tasks/${id}`, task),
   delete: (id) => api.delete(`/tasks/${id}`)
+}
+
+export const categoryAPI = {
+  getAll: () => api.get('/categories'),
+  create: (category) => api.post('/categories', category),
+  update: (id, category) => api.put(`/categories/${id}`, category),
+  delete: (id) => api.delete(`/categories/${id}`)
 }
 
 export default api

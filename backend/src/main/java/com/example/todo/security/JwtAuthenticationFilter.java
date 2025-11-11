@@ -29,21 +29,42 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
         
+        // Skip filter for auth endpoints
+        String path = request.getRequestURI();
+        if (path.startsWith("/api/auth/")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+        
         try {
             String jwt = getJwtFromRequest(request);
             
-            if (StringUtils.hasText(jwt) && tokenProvider.validateToken(jwt)) {
-                String email = tokenProvider.getEmailFromToken(jwt);
+            if (StringUtils.hasText(jwt)) {
+                logger.info("JWT token found in request for path: " + path);
                 
-                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
-                UsernamePasswordAuthenticationToken authentication = 
-                    new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-                authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                
-                SecurityContextHolder.getContext().setAuthentication(authentication);
+                if (tokenProvider.validateToken(jwt)) {
+                    logger.info("JWT token is valid");
+                    String email = tokenProvider.getEmailFromToken(jwt);
+                    logger.info("Extracted email from token: " + email);
+                    
+                    UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+                    logger.info("User details loaded for: " + email);
+                    
+                    UsernamePasswordAuthenticationToken authentication = 
+                        new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                    logger.info("Authentication set in security context for user: " + email);
+                } else {
+                    logger.warn("JWT token validation failed for path: " + path);
+                }
+            } else {
+                logger.warn("No JWT token found in request for path: " + path);
             }
         } catch (Exception ex) {
-            logger.error("Could not set user authentication in security context", ex);
+            logger.error("Could not set user authentication in security context for path: " + path, ex);
+            logger.error("Exception details: " + ex.getMessage(), ex);
         }
         
         filterChain.doFilter(request, response);
