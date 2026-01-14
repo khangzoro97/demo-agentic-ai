@@ -1,0 +1,43 @@
+{
+  "requirement_id": "REQ-001",
+  "title": "User Authentication - Login",
+  "type": "functional",
+  "priority": "high",
+  "user_stories": ["US-001"],
+  "description": "Người dùng có thể đăng nhập vào hệ thống bằng email và mật khẩu để truy cập các tính năng quản lý nhiệm vụ.",
+  "api_specifications": {
+    "endpoint": "/api/auth/login",
+    "method": "POST",
+    "request": {
+      "email": "string (required, email format)",
+      "password": "string (required, min 8 chars)"
+    },
+    "response_success": {
+      "status": 200,
+      "body": {
+        "token": "JWT token",
+        "user": {
+          "id": "number",
+          "email": "string",
+          "name": "string"
+        }
+      }
+    },
+    "response_error": {
+      "status": 401,
+      "body": {
+        "error": "Invalid credentials"
+      }
+    }
+  },
+  "database_requirements": {
+    "table": "users",
+    "fields": ["id", "email", "password_hash", "name", "created_at"]
+  },
+  "security_requirements": [
+    "Password must be hashed using bcrypt",
+    "JWT token expiration: 24 hours",
+    "Rate limiting: 5 attempts per minute"
+  ]
+}
+
